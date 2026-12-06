@@ -100,3 +100,15 @@ Execute a specific plugins:
 ```shell
 target-query -f authlog --json /uac-livecd.centos-linux-20240726111442.tar.gz
 ```
+
+## Using Arcsentry
+
+Arcsentry is a commercial DFIR tool that reads UAC output files (`.tar`, `.tar.gz`, `.tgz`, `.tar.bz2` or `.tar.xz`) in place, without extracting them, as well as extracted UAC output folders. It takes the hostname and operating system from the collection's `uac.log` and parses the collected artifacts into a timeline. Collections from several systems can be analyzed together in the same case.
+
+### Parsing UAC output file in Arcsentry
+
+```shell
+arcsentry analyze --case <case-id> --input /data/uac-testvm-linux-20220204120054.tar.gz --source uac --os linux --include-processor-group linux
+```
+
+For more details, refer to [UAC collections in Arcsentry](https://venemalabs.com/products/arcsentry/uac/).
