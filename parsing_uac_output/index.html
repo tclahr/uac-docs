@@ -107,6 +107,12 @@
     </li>
         </ul>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#using-arcsentry">Using Arcsentry</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#parsing-uac-output-file-in-arcsentry">Parsing UAC output file in Arcsentry</a>
+    </li>
+        </ul>
+    </li>
     </ul>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../using_uac_with_cs_falcon_rtr/">Using UAC with CrowdStrike Falcon Real Time Response</a>
@@ -202,6 +208,12 @@
 <p>Execute a specific plugins:</p>
 <pre><code class="language-shell">target-query -f authlog --json /uac-livecd.centos-linux-20240726111442.tar.gz
 </code></pre>
+<h2 id="using-arcsentry">Using Arcsentry</h2>
+<p>Arcsentry is a commercial DFIR tool that reads UAC output files (<code>.tar</code>, <code>.tar.gz</code>, <code>.tgz</code>, <code>.tar.bz2</code> or <code>.tar.xz</code>) in place, without extracting them, as well as extracted UAC output folders. It takes the hostname and operating system from the collection's <code>uac.log</code> and parses the collected artifacts into a timeline. Collections from several systems can be analyzed together in the same case.</p>
+<h3 id="parsing-uac-output-file-in-arcsentry">Parsing UAC output file in Arcsentry</h3>
+<pre><code class="language-shell">arcsentry analyze --case &lt;case-id&gt; --input /data/uac-testvm-linux-20220204120054.tar.gz --source uac --os linux --include-processor-group linux
+</code></pre>
+<p>For more details, refer to <a href="https://venemalabs.com/products/arcsentry/uac/">UAC collections in Arcsentry</a>.</p>
               
             </div>
           </div><footer>
